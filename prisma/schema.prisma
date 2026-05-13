@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model out_order_items {
+  id           BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  order_id     String    @db.VarChar(100)
+  item_type    String?   @default("Product") @db.VarChar(50)
+  item_name    String    @db.VarChar(255)
+  product_name String?   @db.VarChar(255)
+  bundle_id    BigInt?   @db.UnsignedBigInt
+  sku          String?   @db.VarChar(100)
+  qty          Int       @default(1)
+  unit_price   Decimal   @default(0.00) @db.Decimal(15, 2)
+  created_at   DateTime? @default(now()) @db.Timestamp(0)
+  updated_at   DateTime? @default(now()) @db.Timestamp(0)
+
+  @@index([order_id], map: "idx_order_id")
+}
+
+model out_orders {
+  id                      BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  order_id                String    @unique(map: "uniq_order_id") @db.VarChar(64)
+  created_at_scalev       DateTime? @db.DateTime(0)
+  customer_name           String?
+  customer_phone          String?   @db.VarChar(64)
+  customer_email          String?
+  status                  String?   @db.VarChar(64)
+  payment_status          String?   @db.VarChar(64)
+  payment_method          String?   @db.VarChar(64)
+  store_name              String?
+  business_name           String?
+  follow_up_count         Int?
+  gross_revenue           Decimal?  @db.Decimal(18, 2)
+  shipping_name           String?
+  shipping_phone          String?   @db.VarChar(64)
+  shipping_address        String?   @db.Text
+  shipping_subdistrict    String?
+  shipping_city           String?
+  shipping_province       String?
+  subtotal_amount         Decimal?  @default(0.00) @db.Decimal(18, 2)
+  product_discount        Decimal?  @default(0.00) @db.Decimal(18, 2)
+  shipping_cost           Decimal?  @default(0.00) @db.Decimal(18, 2)
+  shipping_discount       Decimal?  @default(0.00) @db.Decimal(18, 2)
+  other_fee_name          String?   @default("Biaya Lainnya")
+  other_fee_amount        Decimal?  @default(0.00) @db.Decimal(18, 2)
+  grand_total             Decimal?  @default(0.00) @db.Decimal(18, 2)
+  warehouse_name          String?
+  warehouse_location      String?
+  warehouse_business_name String?
+  courier_name            String?
+  courier_service         String?
+  tracking_number         String?
+  notes                   String?   @db.Text
+  updated_by              String?
+  updated_at              DateTime? @db.DateTime(0)
+}
+
+model product_bundles {
+  id                  BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  name                String
+  public_name         String?
+  identifier_code     String?  @db.VarChar(64)
+  description         String?  @db.Text
+  weight_bump         Int?     @default(0)
+  variant_count       Int?     @default(0)
+  created_by_name     String?
+  created_by_initials String?  @db.VarChar(10)
+  updated_at          DateTime @default(now()) @db.Timestamp(0)
+}
+
+model stores {
+  id                  BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  name                String
+  domain              String?
+  logo_url            String?  @db.Text
+  payment_methods     String?  @db.Text
+  created_by_name     String?
+  created_by_initials String?  @db.VarChar(10)
+  updated_at          DateTime @default(now()) @db.Timestamp(0)
+}
+
+model landing_pages {
+  id           BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  slug         String    @unique @db.VarChar(100)
+  title        String?   @db.VarChar(255)
+  html_content String    @db.LongText
+  created_at   DateTime? @default(now()) @db.Timestamp(0)
+  updated_at   DateTime? @default(now()) @db.Timestamp(0)
+}
