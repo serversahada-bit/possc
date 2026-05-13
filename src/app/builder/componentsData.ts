@@ -1,10 +1,20 @@
 import {
   Type, Image, Images, PlaySquare, Code,
   Box, List, MessageCircle, FormInput, LayoutTemplate,
-  Layout, Minus, Anchor, Activity, FileCode, Layers
+  Layout, Minus, Anchor, Activity, FileCode, Layers,
+  type LucideIcon
 } from 'lucide-react';
 
-export const sidebarCategories = [
+export type SidebarCategory = {
+  title: string;
+  badge?: string;
+  items: {
+    title: string;
+    icon: LucideIcon;
+  }[];
+};
+
+export const sidebarCategories: SidebarCategory[] = [
   {
     title: "Teks & Media",
     items: [

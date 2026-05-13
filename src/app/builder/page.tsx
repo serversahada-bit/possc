@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ChevronLeft, Save, Rocket, Monitor, Tablet, Smartphone, Search, ChevronRight, Settings, Navigation, Clock, Code2, Plus, CheckCircle2, Layers, Paintbrush, Eye, EyeOff, Trash2, ChevronDown, Type as TypeIcon, Image as ImageIcon, Box as BoxIcon, Minus as MinusIcon, AlignLeft, AlignCenter, AlignRight, AlignJustify, Bold, Italic, Underline, Copy, ArrowUp, ArrowDown, Sliders, X } from 'lucide-react';
@@ -17,6 +17,14 @@ const rgbToHex = (rgb: string) => {
 };
 
 export default function BuilderPage() {
+  return (
+    <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-gray-50 text-gray-500 font-medium">Memuat Editor...</div>}>
+      <BuilderContent />
+    </Suspense>
+  );
+}
+
+function BuilderContent() {
   const searchParams = useSearchParams();
   const pageId = searchParams.get('id');
 
